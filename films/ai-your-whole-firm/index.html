@@ -339,7 +339,7 @@ svg.full{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidd
   <div id="ctrl">
     <button id="bPlay" aria-label="Play or pause"><svg viewBox="0 0 24 24" id="icPlay"><path d="M7 4l13 8-13 8z"/></svg></button>
     <button id="bRe" aria-label="Restart"><svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg></button>
-    <button id="bCC" aria-label="Captions on or off" aria-pressed="true">CC</button>
+    
     <div id="tm">0:00 / 1:35</div>
   </div>
   <div id="prog"><div id="pf"></div></div>
@@ -372,7 +372,7 @@ const D6={adm:2.89,tax:3.79,bk:4.29,cos:6.09,n43:8.29};
 const B7={oh:1.16,rec:2.46,sk:3.56,nhh:6.56,run:8.66};
 const B8={acc:.56,adv:1.16,hc:2.66,bld:4.46,call:6.86};
 const B9={tag:.78,desc:2.75};
-let TAG=0,DESC=0,CAPS=true,TOTAL=0,ENDs=0,INVs=0;
+let TAG=0,DESC=0,CAPS=false,TOTAL=0,ENDs=0,INVs=0;
 CL.forEach(c=>{c.d=c.tab});
 function build(){let t=OPEN;CL.forEach(c=>{c.s=t;c.e=t+c.d+c.g;t=c.e});const l=CL[8];ENDs=l.s+.04;TAG=l.s+B9.tag;DESC=l.s+B9.desc;INVs=ENDs;TOTAL=l.s+l.d+6.2}
 build();
@@ -754,9 +754,10 @@ function syncAudio(){
     else if(a.readyState>=2&&!a.seeking){const at=c.s+a.currentTime;if(Math.abs(at-T)>.12)T=at;else T+=(at-T)*.2}
   }
 }
+function heardTime(){let now=AC.currentTime;try{const ts=AC.getOutputTimestamp?AC.getOutputTimestamp():null;if(ts&&ts.contextTime>0&&ts.performanceTime>0){const x=ts.contextTime+(performance.now()-ts.performanceTime)/1000;if(x<=now+.05&&x>now-1.5)return x}const l=(AC.outputLatency||0)+(AC.baseLatency||0);if(l>0&&l<1.5)now-=l}catch(e){}return now}
 function frame(now){
   if(playing){
-    if(useWA&&AC){T=T0+Math.max(0,AC.currentTime-A0)}
+    if(useWA&&AC){T=T0+Math.max(0,heardTime()-A0)}
     else{const dt=Math.min(.1,(now-last)/1000);T+=dt;syncAudio()}
     if(T>=TOTAL){T=TOTAL;setPlay(false,true)}
   }
@@ -779,12 +780,12 @@ function begin(){if(started)return;started=true;ensureAC();unlockHTML();
 $('poster').addEventListener('click',e=>{e.stopPropagation();begin()});
 $('bPlay').addEventListener('click',e=>{e.stopPropagation();if(!started)begin();else setPlay(!playing)});
 function setCaps(v){CAPS=v;const b=$('bCC');b.classList.toggle('off',!v);b.setAttribute('aria-pressed',String(v));render(T)}
-$('bCC').addEventListener('click',e=>{e.stopPropagation();setCaps(!CAPS)});
+
 $('bRe').addEventListener('click',e=>{e.stopPropagation();if(!started){begin();return}seek(0);if(!playing)setPlay(true)});
 $('prog').addEventListener('click',e=>{if(!started)return;const r=e.currentTarget.getBoundingClientRect();seek((e.clientX-r.left)/r.width*TOTAL)});
 $('stage').addEventListener('mousemove',poke);
 $('stage').addEventListener('click',e=>{if(started&&e.target.closest('#ctrl,#prog,#poster')===null)setPlay(!playing)});
-window.addEventListener('keydown',e=>{if(e.code==='KeyC'){setCaps(!CAPS);return}if(e.code==='Space'){e.preventDefault();if(!started)begin();else setPlay(!playing)}});
+window.addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();if(!started)begin();else setPlay(!playing)}});
 function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);$('stage').style.transform=`translate(-50%,-50%) scale(${s})`}
 addEventListener('resize',fit);fit();
 document.getElementById('endCta').addEventListener('click',e=>e.stopPropagation());document.getElementById('endNext').addEventListener('click',e=>e.stopPropagation());
