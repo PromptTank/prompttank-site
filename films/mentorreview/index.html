@@ -1173,6 +1173,14 @@ h1.bdr .k { display: inline-block; }
       Array.prototype.forEach.call(s.querySelectorAll('[data-t]'), function (e) { var t = +e.dataset.t; FIX[k].forEach(function (p) { if (Math.abs(t - p[0]) <= 3) e.dataset.t = String(p[1]); }); });
     });
   })();
+  // Dec 6 audit: three cues moved onto their words
+  (function () {
+    var FIX = { 3: [[50630, 51450], [50830, 51650], [53350, 53750]], 8: [[4567, 6050]] };
+    Object.keys(FIX).forEach(function (k) {
+      var s = scenes[+k]; if (!s) return;
+      Array.prototype.forEach.call(s.querySelectorAll('[data-t]'), function (e) { var t = +e.dataset.t; FIX[k].forEach(function (p) { if (Math.abs(t - p[0]) <= 3) e.dataset.t = String(p[1]); }); });
+    });
+  })();
   var durs = scenes.map(function (s) { return +s.dataset.dur; });
   var starts = []; var acc = 0;
   durs.forEach(function (d) { starts.push(acc); acc += d; });
@@ -1393,7 +1401,9 @@ h1.bdr .k { display: inline-block; }
       setTimeout(function () { if (ended && ctx) ctx.suspend(); }, 20000);
     }
     function mute(m) { muted = m; level(); }
-    return { ensure: ensure, scene: setScene, cue: cue, play: play, end: end, mute: mute, voice: setVoice, ok: !!AC };
+    function heard() { var now = ctx.currentTime; try { var ts = ctx.getOutputTimestamp ? ctx.getOutputTimestamp() : null; if (ts && ts.contextTime > 0 && ts.performanceTime > 0) { var x = ts.contextTime + (performance.now() - ts.performanceTime) / 1000; if (x <= now + 0.05 && x > now - 1.5) return x; } var l = (ctx.outputLatency || 0) + (ctx.baseLatency || 0); if (l > 0 && l < 1.5) now -= l; } catch (e) {} return now; }
+    function elapsed() { if (!ctx) return null; if (ctx.state !== 'running') return NaN; return (heard() - sceneT0) * 1000; }
+    return { ensure: ensure, scene: setScene, cue: cue, play: play, end: end, mute: mute, voice: setVoice, elapsed: elapsed, ok: !!AC };
   })();
   document.addEventListener('pointerdown', function () { Score.ensure(); }, true);
   document.addEventListener('keydown', function () { Score.ensure(); }, true);
@@ -1586,7 +1596,9 @@ h1.bdr .k { display: inline-block; }
   function tick(now) {
     var dt = Math.min(100, now - last); last = now;
     if (playing && !body.classList.contains('read')) {
-      t += dt; apply(idx, t, true);
+      var ae = started && Score.elapsed ? Score.elapsed() : null;
+      if (ae === null) t += dt; else if (ae === ae) t = Math.max(t, ae);
+      apply(idx, t, true);
       if (t >= durs[idx]) {
         if (idx < N - 1) go(idx + 1);
         else { t = durs[idx]; playing = false; ended = true; apply(idx, Infinity, false); Score.end(); ui(); }
