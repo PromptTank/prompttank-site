@@ -747,7 +747,7 @@ h1.bdr .k { display: inline-block; }
 .endtag { display: flex; flex-direction: column; align-items: center; gap: clamp(10px, 1.6vw, 16px); margin-top: clamp(2px, .6vw, 8px); }
 .endk { margin: 0; display: inline-flex; align-items: center; gap: 14px; font-family: var(--mono); font-size: clamp(11px, 1.15vw, 13px); letter-spacing: .2em; text-transform: uppercase; color: var(--deep); }
 .endk::before, .endk::after { content: ""; width: clamp(18px, 3vw, 32px); height: 1px; background: currentColor; opacity: .45; }
-.endl { margin: 0; max-width: 22em; font-family: var(--serif); font-size: clamp(18px, 2.6vw, 31px); line-height: 1.18; letter-spacing: -.01em; color: var(--ink); text-wrap: balance; }
+.endl { margin: 0; max-width: 27em; font-family: var(--serif); font-size: clamp(18px, 2.6vw, 31px); line-height: 1.18; letter-spacing: -.01em; color: var(--ink); text-wrap: balance; }
 .endl em { color: var(--deep); }
 
 /* ---------- Where it came from: larger paper, fills the left column (v38) ---------- */
@@ -983,7 +983,9 @@ h1.bdr .k { display: inline-block; }
 
     <section class="scene-cut" hidden style="display:none" data-dur="46400" data-title="How a pilot works" data-spot="50% 35%">
       <div class="in p10" style="gap:12px">
-        <style>@media (max-width:520px){.p10 .pscope{gap:6px}.p10 .pscope .chip{padding:6px 10px;font-size:12.5px;gap:7px}.p10 .vlabel{font-size:10px;padding:4px 8px}.p10 .fact{line-height:1.45}.p10 .steps li{line-height:1.4}}</style>
+        <style>@media (max-width:520px){.p10 .pscope{gap:6px}.p10 .pscope .chip{padding:6px 10px;font-size:12.5px;gap:7px}.p10 .vlabel{font-size:10px;padding:4px 8px}.p10 .fact{line-height:1.45}.p10 .steps li{line-height:1.4}}.endco { margin: clamp(6px,1vw,12px) 0 0; display: inline-flex; align-items: center; gap: 12px; font-family: var(--mono); font-size: clamp(10px, 1vw, 12px); letter-spacing: .2em; text-transform: uppercase; color: var(--slate, #5F6983); }
+.endco i { font-style: normal; color: var(--deep); letter-spacing: 0; }
+</style>
         <span class="vlab2 k" data-t="300">MentorReview&trade; BETA &middot; 90-day pilot</span>
         <h2 class="k kt" data-t="400" style="font-size:clamp(28px,4.4vw,52px)">How a pilot <em>works.</em></h2>
         <span class="vlabel k" data-t="800">The pilot runs MentorReview&trade; BETA: your named reviewer signs off on every verdict. The signed record in Proof is 2.0, in development for 2027.</span>
@@ -1065,7 +1067,8 @@ h1.bdr .k { display: inline-block; }
           <p class="from k" data-t="650">PromptTANK MentorReview<sup class="tm" aria-label="trademark">&trade;</sup></p>
           <div class="endtag">
             <p class="endk k" data-t="2850">Sales enablement, governed.</p>
-            <p class="endl k" data-t="5150">Worth opening. Checked before it&rsquo;s sent. <em>On the record.</em></p>
+            <p class="endl k" data-t="5150">Worth opening. Checked before it goes out. <em>On the record.</em></p>
+            <p class="endco k" data-t="6700">Independent AI governance <i>&middot;</i> Los Angeles</p>
           </div>
         </div>
       </div>
