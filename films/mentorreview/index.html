@@ -1165,6 +1165,14 @@ h1.bdr .k { display: inline-block; }
       s.dataset.dur = String(K[k][2]);
     });
   })();
+  // Dec 6 caption check: land four cues on the words that name them
+  (function () {
+    var FIX = { 10: [[18928, 18300]], 11: [[4368, 4900], [18712, 19300], [39033, 39500]] };
+    Object.keys(FIX).forEach(function (k) {
+      var s = scenes[+k]; if (!s) return;
+      Array.prototype.forEach.call(s.querySelectorAll('[data-t]'), function (e) { var t = +e.dataset.t; FIX[k].forEach(function (p) { if (Math.abs(t - p[0]) <= 3) e.dataset.t = String(p[1]); }); });
+    });
+  })();
   var durs = scenes.map(function (s) { return +s.dataset.dur; });
   var starts = []; var acc = 0;
   durs.forEach(function (d) { starts.push(acc); acc += d; });
